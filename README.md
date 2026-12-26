@@ -24,7 +24,6 @@ Ezután `npm run dev`, majd [localhost:3000](http://localhost:3000). A helyi fej
 ## Telepítés Netlifyra
 
 - A repository legyen **privát**, mert a személyes tartalom a forráskódban található.
-- A `SITE_PASSWORD` és a `SESSION_SECRET` változót a Netlify felületén, a projekt környezeti változóinál add meg, a szerveroldali futtatás számára is elérhetőként, majd telepítsd újra az oldalt.
 - A Netlify Blobs tárolja a közös próbálkozásszámlálót. A Netlify-környezetnek hozzá kell férnie ehhez a tárhelyhez; ha nem, a belépés nem enged tovább.
 - A publikálás után ellenőrizd inkognitóablakban, hogy a főoldal belépésre irányít, és hibás jelszóval nem látható a tartalom. Ellenőrizd az összes korábbi deploy és előnézet láthatóságát is: egy korábban nyilvános verzió ettől nem lesz automatikusan védett.
 
