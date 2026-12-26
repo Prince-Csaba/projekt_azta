@@ -10,6 +10,9 @@ Node.js és npm szükséges. A belépés szerveroldali működést igényel, nem
 npm install
 ```
 
+Az értékeket cseréld ki: a közös jelszó legalább 16 és legfeljebb 512 karakter legyen, a munkamenet titka pedig legalább 32 bájtos, véletlenszerű érték. Utóbbit például ezzel generálhatod a saját terminálodban:
+
+
 ```bash
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
