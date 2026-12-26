@@ -10,13 +10,6 @@ Node.js és npm szükséges. A belépés szerveroldali működést igényel, nem
 npm install
 ```
 
-A projekt gyökerében hozz létre egy `.env.local` fájlt az alábbi változókkal:
-
-```env
-SITE_PASSWORD="ide-ird-a-sajat-kozos-jelszavatokat"
-SESSION_SECRET="ide-ird-a-kulon-veletlen-munkamenet-titkot"
-```
-
 Az értékeket cseréld ki: a közös jelszó legalább 16 és legfeljebb 512 karakter legyen, a munkamenet titka pedig legalább 32 bájtos, véletlenszerű érték. Utóbbit például ezzel generálhatod a saját terminálodban:
 
 ```bash
