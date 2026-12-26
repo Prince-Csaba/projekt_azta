@@ -1,5 +1,6 @@
 import styles from "./page.module.css";
 import GiftCards from "./gift-cards";
+import BetCard from "./bet-card";
 
 const sections = [
   {
@@ -70,12 +71,6 @@ export default function Home() {
               Nézzünk körül <span aria-hidden="true">↘</span>
             </a>
           </div>
-          <div className={styles.heroArt} aria-hidden="true">
-            <span className={styles.artSparkle}>✳</span>
-            <span className={styles.artHeart}>♥</span>
-            <span className={styles.artCaption}>itt kezdődik<br />a mi sztorink</span>
-            <span className={styles.artStar}>✦</span>
-          </div>
         </section>
 
         <section id="kozos-dolgok" className={styles.collection} aria-labelledby="collection-title">
@@ -92,19 +87,56 @@ export default function Home() {
               <article
                 key={section.id}
                 id={section.id}
-                className={`${styles.card} ${styles[section.color]}`}
+                className={`${styles.sectionBand} ${styles[section.color]}`}
               >
-                <div className={styles.sectionCopy}>
-                  <span className={styles.cardNumber}>{section.number} / 04</span>
-                  <p className={styles.cardLabel}>{section.label}</p>
-                  <h3>{section.title}</h3>
-                  <p className={styles.cardDescription}>{section.description}</p>
+                <div className={styles.bandInner}>
+                  <div className={styles.sectionCopy}>
+                    <span className={styles.cardNumber}>{section.number} / 04</span>
+                    <p className={styles.cardLabel}>{section.label}</p>
+                    <h3>{section.title}</h3>
+                    <p className={styles.cardDescription}>{section.description}</p>
+                  </div>
+                  {section.id === "kedvencek" ? (
+                    <ul className={styles.itemCards} aria-label="Kedvencek">
+                      {["Macskanyelv", "Tengeri sós étcsokoládé"].map((favorite) => (
+                        <li key={favorite} className={styles.itemCard}>
+                          <span className={styles.itemIcon} aria-hidden="true">🍫</span>
+                          <span>{favorite}</span>
+                        </li>
+                      ))}
+                      <li className={styles.itemCard}>
+                        <span className={styles.itemIcon} aria-hidden="true">🍹</span>
+                        <span>Charleston Follies</span>
+                        <span className={styles.itemDetail}>Kis almalével, sok jéggel</span>
+                      </li>
+                    </ul>
+                  ) : section.id === "ajandekok" ? (
+                    <GiftCards />
+                  ) : section.id === "fogadasok" ? (
+                    <ul className={styles.itemCards} aria-label="Fogadások">
+                      <li>
+                        <BetCard
+                          title="7 perces fogadás"
+                          icon="⏱️"
+                          description="Azt mondtad, 7 perc elég, lássuk milyen jó vagy?"
+                          yourWin="koncert vagy buli, amit szeretnél"
+                          myWin="20 perc kényeztetés neked"
+                        />
+                      </li>
+                      <li>
+                        <BetCard
+                          title={'Nincs "csodafegyver" az első két találkozón fogadás'}
+                          icon="🤝"
+                          description="megigértem hogy megfosztalak a legfontosabb fegyveredtől és semmit nem kell lenyelned, max a beszólásokat..."
+                          yourWin="blabla."
+                          myWin="még nem tudom."
+                        />
+                      </li>
+                    </ul>
+                  ) : (
+                    <span className={styles.cardIcon} aria-hidden="true">{section.icon}</span>
+                  )}
                 </div>
-                {section.id === "ajandekok" ? (
-                  <GiftCards />
-                ) : (
-                  <span className={styles.cardIcon} aria-hidden="true">{section.icon}</span>
-                )}
               </article>
             ))}
           </div>
