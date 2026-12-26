@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test tests/login-rate-limit.test.mjs",
+    "test:integration": "npm run build && node --test tests/auth-integration.test.mjs"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "jose": "^6.3.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

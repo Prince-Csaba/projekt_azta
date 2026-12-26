@@ -1,51 +1,54 @@
 import styles from "./page.module.css";
 import GiftCards from "./gift-cards";
 import BetCard from "./bet-card";
+import { redirect } from "next/navigation";
+import { isAuthenticated } from "@/lib/auth";
+import { logout } from "./login/actions";
+
+export const dynamic = "force-dynamic";
 
 const sections = [
   {
     id: "kedvencek",
     number: "01",
     title: "Kedvencek",
-    description: "Az apróságok, amiket szeretsz.",
     icon: "♡",
     label: "Ami mosolyt csal az arcunkra",
-    color: "pink",
+    color: "favoritesBand",
   },
   {
     id: "tervek",
     number: "02",
     title: "Tervek",
-    description: "Ötletek a következő közös kalandhoz.",
     icon: "✳",
     label: "Még annyi minden vár ránk",
-    color: "yellow",
+    color: "plansBand",
   },
   {
     id: "ajandekok",
     number: "03",
     title: "Ajándékok",
-    description: "Figyelmességek, csak úgy vagy alkalomra.",
     icon: "✿",
-    label: "Ötletek szívből",
-    color: "purple",
+    label: "Ötletek...",
+    color: "giftsBand",
   },
   {
     id: "fogadasok",
     number: "04",
     title: "Fogadások",
-    description: "Nagy állítások és még nagyobb tétek.",
     icon: "✦",
     label: "Na, fogadjunk?",
-    color: "blue",
+    color: "betsBand",
   },
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  if (!(await isAuthenticated())) redirect("/login");
+
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <a className={styles.logo} href="#kezdo" aria-label="Azta ... kurva! Kezdőlap">
+        <a className={styles.logo} href="#kezdo" aria-label="Kezdőlap">
           azta<span>!</span>
         </a>
         <nav className={styles.navigation} aria-label="Fő navigáció">
@@ -55,7 +58,10 @@ export default function Home() {
             </a>
           ))}
         </nav>
-        <span className={styles.headerNote}>egy kis közös világ <span aria-hidden="true">♥</span></span>
+        <span className={styles.headerNote}>egy kis közös világ, csak nekünk <span aria-hidden="true">♥</span></span>
+        <form action={logout}>
+          <button className={styles.logout} type="submit">Kilépés</button>
+        </form>
       </header>
 
       <main id="kezdo" className={styles.main}>
@@ -64,12 +70,8 @@ export default function Home() {
             <p className={styles.eyebrow}><span aria-hidden="true">✦</span> CSAK NEKÜNK, RÓLUNK</p>
             <h1 id="hero-title">Azta ... <span>kurva!</span></h1>
             <p className={styles.heroDescription}>
-              Egy hely a kedvenceinknek, a terveinknek és minden apróságnak,
-              ami minket jelent.
+              Egy hely a barátságunknak
             </p>
-            <a className={styles.heroLink} href="#kozos-dolgok">
-              Nézzünk körül <span aria-hidden="true">↘</span>
-            </a>
           </div>
         </section>
 
@@ -79,7 +81,6 @@ export default function Home() {
               <p className={styles.eyebrow}>MINDEN, AMI MI VAGYUNK</p>
               <h2 id="collection-title">A közös kis világunk<span>.</span></h2>
             </div>
-            <p>Négy kis sarok, tele lehetőséggel.</p>
           </div>
 
           <div className={styles.sections}>
@@ -92,9 +93,8 @@ export default function Home() {
                 <div className={styles.bandInner}>
                   <div className={styles.sectionCopy}>
                     <span className={styles.cardNumber}>{section.number} / 04</span>
-                    <p className={styles.cardLabel}>{section.label}</p>
                     <h3>{section.title}</h3>
-                    <p className={styles.cardDescription}>{section.description}</p>
+                    <p className={styles.cardLabel}>{section.label}</p>
                   </div>
                   {section.id === "kedvencek" ? (
                     <ul className={styles.itemCards} aria-label="Kedvencek">
@@ -111,7 +111,16 @@ export default function Home() {
                       </li>
                     </ul>
                   ) : section.id === "ajandekok" ? (
-                    <GiftCards />
+                    <GiftCards gifts={[
+                      {
+                        title: "Karácsonyi ajándék",
+                        description: "a te estéd, mindenben, ahogy szeretnéd.",
+                      },
+                      {
+                        title: "Születésnapi ajándék",
+                        description: "megkötözlek, és egy órán keresztül úgy kényeztetlek, ahogy csak szeretném...",
+                      },
+                    ]} />
                   ) : section.id === "fogadasok" ? (
                     <ul className={styles.itemCards} aria-label="Fogadások">
                       <li>

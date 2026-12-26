@@ -3,18 +3,12 @@
 import { useState } from "react";
 import styles from "./page.module.css";
 
-const gifts = [
-  {
-    title: "Karácsonyi ajándék",
-    description: "a te estéd, mindenben, ahogy szeretnéd.",
-  },
-  {
-    title: "Születésnapi ajándék",
-    description: "megkötözlek, és egy órán keresztül úgy kényeztetlek, ahogy csak szeretném...",
-  },
-];
+type Gift = {
+  title: string;
+  description: string;
+};
 
-export default function GiftCards() {
+export default function GiftCards({ gifts }: { gifts: Gift[] }) {
   const [opened, setOpened] = useState<string[]>([]);
 
   function toggleGift(gift: string) {

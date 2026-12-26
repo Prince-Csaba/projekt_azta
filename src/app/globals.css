@@ -1,6 +1,6 @@
 :root {
-  --ink: #292330;
-  --paper: #fffaf4;
+  --ink: #f2f2f2;
+  --paper: #111111;
 }
 
 * {
@@ -24,7 +24,7 @@ a {
 }
 
 a:focus-visible {
-  outline: 3px solid #6d3ecd;
+  outline: 3px solid #ff6262;
   outline-offset: 4px;
 }
 

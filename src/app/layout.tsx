@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Azta ... kurva!",
-  description: "Egy kis közös világ a kedvenceinknek, terveinknek és ötleteinknek.",
+  title: "Bejelentkezés",
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
