@@ -95,6 +95,10 @@ export default function Home() {
                         </li>
                       ))}
                       <li className={styles.itemCard}>
+                        <span className={styles.itemIcon} aria-hidden="true">🍷</span>
+                        <span>Fehér bor: Irsai vagy olaszrizling</span>
+                      </li>
+                      <li className={styles.itemCard}>
                         <span className={styles.itemIcon} aria-hidden="true">🍹</span>
                         <span>Charleston Follies</span>
                         <span className={styles.itemDetail}>Kis almalével, sok jéggel</span>
@@ -127,7 +131,7 @@ export default function Home() {
                           title={'Nincs "csodafegyver" az első két találkozón fogadás'}
                           icon="🤝"
                           description="megigértem hogy megfosztalak a legfontosabb fegyveredtől és semmit nem kell lenyelned, max a beszólásokat..."
-                          yourWin="blabla."
+                          yourWin="majd kitaláljuk."
                           myWin="még nem tudom."
                         />
                       </li>
