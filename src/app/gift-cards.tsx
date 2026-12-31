@@ -37,7 +37,7 @@ export default function GiftCards({ gifts }: { gifts: Gift[] }) {
                 <span className={styles.giftRevealIcon} aria-hidden="true">✦</span>
                 <span className={styles.giftTitle}>{gift.title}</span>
                 <span className={styles.giftDetail}>{gift.description}</span>
-                <span className={styles.giftHint}>Kattints a bezáráshoz</span>
+                <span className={styles.giftHint}>Kattints a visszafordításhoz</span>
               </>
             ) : (
               <>

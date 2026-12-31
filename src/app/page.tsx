@@ -1,11 +1,6 @@
 import styles from "./page.module.css";
 import GiftCards from "./gift-cards";
 import BetCard from "./bet-card";
-import { redirect } from "next/navigation";
-import { isAuthenticated } from "@/lib/auth";
-import { logout } from "./login/actions";
-
-export const dynamic = "force-dynamic";
 
 const sections = [
   {
@@ -42,9 +37,7 @@ const sections = [
   },
 ] as const;
 
-export default async function Home() {
-  if (!(await isAuthenticated())) redirect("/login");
-
+export default function Home() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -59,9 +52,6 @@ export default async function Home() {
           ))}
         </nav>
         <span className={styles.headerNote}>egy kis közös világ, csak nekünk <span aria-hidden="true">♥</span></span>
-        <form action={logout}>
-          <button className={styles.logout} type="submit">Kilépés</button>
-        </form>
       </header>
 
       <main id="kezdo" className={styles.main}>
